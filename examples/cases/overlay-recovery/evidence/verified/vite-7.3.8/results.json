@@ -1,0 +1,1003 @@
+{
+  "browser": "143.0.7499.0",
+  "vite": "7.3.8",
+  "results": [
+    {
+      "scenario": "fresh-control",
+      "contractPassed": true,
+      "initialBuild": "broken-B",
+      "final": {
+        "build": "broken-B",
+        "settingsOpen": true,
+        "draft": "Call on Tuesday about the sample appointment.",
+        "navigationCount": 0,
+        "settingsCopy": "Read-only workspace configuration · broken-B"
+      },
+      "oldChunk": "settings-CBFpT_0R.js",
+      "newChunk": "settings-DjycOK35.js",
+      "oldChunk404InB": false,
+      "oldChunk200InA": false,
+      "newChunk200InB": true,
+      "jsErrors": [],
+      "evidence": {
+        "phase": "to",
+        "requests": [
+          {
+            "id": 1,
+            "method": "GET",
+            "pathHash": "67a5a0dd1c37589413fe",
+            "phase": "from",
+            "kind": "application",
+            "startedMs": 98,
+            "attempts": [
+              {
+                "version": "from",
+                "role": "active",
+                "status": 200
+              }
+            ],
+            "status": 200,
+            "finishedMs": 112
+          },
+          {
+            "id": 2,
+            "method": "GET",
+            "pathHash": "f69b58b5f9488a9af307",
+            "phase": "from",
+            "kind": "application",
+            "startedMs": 131,
+            "attempts": [
+              {
+                "version": "from",
+                "role": "active",
+                "status": 200
+              }
+            ],
+            "status": 200,
+            "finishedMs": 144
+          },
+          {
+            "id": 3,
+            "method": "GET",
+            "pathHash": "656e6ab10c11845115cb",
+            "phase": "from",
+            "kind": "application",
+            "startedMs": 134,
+            "attempts": [
+              {
+                "version": "from",
+                "role": "active",
+                "status": 200
+              }
+            ],
+            "status": 200,
+            "finishedMs": 148
+          },
+          {
+            "id": 4,
+            "method": "GET",
+            "pathHash": "67a5a0dd1c37589413fe",
+            "phase": "to",
+            "kind": "application",
+            "startedMs": 381,
+            "attempts": [
+              {
+                "version": "to",
+                "role": "active",
+                "status": 200
+              }
+            ],
+            "status": 200,
+            "finishedMs": 385
+          },
+          {
+            "id": 5,
+            "method": "GET",
+            "pathHash": "9debee28b3e10861f80a",
+            "phase": "to",
+            "kind": "application",
+            "startedMs": 397,
+            "attempts": [
+              {
+                "version": "to",
+                "role": "active",
+                "status": 200
+              }
+            ],
+            "status": 200,
+            "finishedMs": 409
+          },
+          {
+            "id": 6,
+            "method": "GET",
+            "pathHash": "656e6ab10c11845115cb",
+            "phase": "to",
+            "kind": "application",
+            "startedMs": 398,
+            "attempts": [
+              {
+                "version": "to",
+                "role": "active",
+                "status": 200
+              }
+            ],
+            "status": 200,
+            "finishedMs": 410
+          },
+          {
+            "id": 7,
+            "method": "GET",
+            "pathHash": "5a5c9c9e3f2171cefc66",
+            "phase": "to",
+            "kind": "application",
+            "startedMs": 529,
+            "attempts": [
+              {
+                "version": "to",
+                "role": "active",
+                "status": 200
+              }
+            ],
+            "status": 200,
+            "finishedMs": 537
+          }
+        ],
+        "events": [
+          {
+            "kind": "request",
+            "atMs": 99,
+            "id": 1,
+            "version": "from",
+            "role": "active"
+          },
+          {
+            "kind": "response",
+            "atMs": 111,
+            "id": 1,
+            "status": 200,
+            "version": "from"
+          },
+          {
+            "kind": "request",
+            "atMs": 131,
+            "id": 2,
+            "version": "from",
+            "role": "active"
+          },
+          {
+            "kind": "request",
+            "atMs": 134,
+            "id": 3,
+            "version": "from",
+            "role": "active"
+          },
+          {
+            "kind": "response",
+            "atMs": 144,
+            "id": 2,
+            "status": 200,
+            "version": "from"
+          },
+          {
+            "kind": "response",
+            "atMs": 146,
+            "id": 3,
+            "status": 200,
+            "version": "from"
+          },
+          {
+            "kind": "switch",
+            "atMs": 371,
+            "from": "from",
+            "to": "to"
+          },
+          {
+            "kind": "request",
+            "atMs": 381,
+            "id": 4,
+            "version": "to",
+            "role": "active"
+          },
+          {
+            "kind": "response",
+            "atMs": 384,
+            "id": 4,
+            "status": 200,
+            "version": "to"
+          },
+          {
+            "kind": "request",
+            "atMs": 397,
+            "id": 5,
+            "version": "to",
+            "role": "active"
+          },
+          {
+            "kind": "request",
+            "atMs": 398,
+            "id": 6,
+            "version": "to",
+            "role": "active"
+          },
+          {
+            "kind": "response",
+            "atMs": 408,
+            "id": 5,
+            "status": 200,
+            "version": "to"
+          },
+          {
+            "kind": "response",
+            "atMs": 409,
+            "id": 6,
+            "status": 200,
+            "version": "to"
+          },
+          {
+            "kind": "request",
+            "atMs": 529,
+            "id": 7,
+            "version": "to",
+            "role": "active"
+          },
+          {
+            "kind": "response",
+            "atMs": 536,
+            "id": 7,
+            "status": 200,
+            "version": "to"
+          }
+        ],
+        "errors": [],
+        "errorCount": 0,
+        "unacknowledgedErrorCount": 0,
+        "acknowledgedClientAborts": 0,
+        "pending": 0,
+        "truncated": false,
+        "completedResponsesByPhase": {
+          "from": 3,
+          "to": 4
+        },
+        "outcome": "observed",
+        "unknownReasons": []
+      }
+    },
+    {
+      "scenario": "stale-broken",
+      "contractPassed": false,
+      "initialBuild": "broken-A",
+      "final": {
+        "build": "broken-B",
+        "settingsOpen": false,
+        "draft": "",
+        "navigationCount": 1,
+        "settingsCopy": ""
+      },
+      "oldChunk": "settings-CBFpT_0R.js",
+      "newChunk": "settings-DjycOK35.js",
+      "oldChunk404InB": true,
+      "oldChunk200InA": false,
+      "newChunk200InB": false,
+      "jsErrors": [],
+      "evidence": {
+        "phase": "to",
+        "requests": [
+          {
+            "id": 1,
+            "method": "GET",
+            "pathHash": "0e24139d16b71f303452",
+            "phase": "from",
+            "kind": "application",
+            "startedMs": 46,
+            "attempts": [
+              {
+                "version": "from",
+                "role": "active",
+                "status": 200
+              }
+            ],
+            "status": 200,
+            "finishedMs": 50
+          },
+          {
+            "id": 2,
+            "method": "GET",
+            "pathHash": "9a0bc02ec7fd7601441c",
+            "phase": "from",
+            "kind": "application",
+            "startedMs": 60,
+            "attempts": [
+              {
+                "version": "from",
+                "role": "active",
+                "status": 200
+              }
+            ],
+            "status": 200,
+            "finishedMs": 70
+          },
+          {
+            "id": 3,
+            "method": "GET",
+            "pathHash": "4bbe9b5ea4be142cc24b",
+            "phase": "from",
+            "kind": "application",
+            "startedMs": 61,
+            "attempts": [
+              {
+                "version": "from",
+                "role": "active",
+                "status": 200
+              }
+            ],
+            "status": 200,
+            "finishedMs": 69
+          },
+          {
+            "id": 4,
+            "method": "GET",
+            "pathHash": "a213a5f2c1eb5709f91b",
+            "phase": "to",
+            "kind": "application",
+            "startedMs": 270,
+            "attempts": [
+              {
+                "version": "to",
+                "role": "active",
+                "status": 404
+              }
+            ],
+            "status": 404,
+            "finishedMs": 275
+          },
+          {
+            "id": 5,
+            "method": "GET",
+            "pathHash": "0e24139d16b71f303452",
+            "phase": "to",
+            "kind": "application",
+            "startedMs": 287,
+            "attempts": [
+              {
+                "version": "to",
+                "role": "active",
+                "status": 200
+              }
+            ],
+            "status": 200,
+            "finishedMs": 292
+          },
+          {
+            "id": 6,
+            "method": "GET",
+            "pathHash": "4a747979d32a70309e08",
+            "phase": "to",
+            "kind": "application",
+            "startedMs": 316,
+            "attempts": [
+              {
+                "version": "to",
+                "role": "active",
+                "status": 200
+              }
+            ],
+            "status": 200,
+            "finishedMs": 327
+          },
+          {
+            "id": 7,
+            "method": "GET",
+            "pathHash": "4bbe9b5ea4be142cc24b",
+            "phase": "to",
+            "kind": "application",
+            "startedMs": 317,
+            "attempts": [
+              {
+                "version": "to",
+                "role": "active",
+                "status": 200
+              }
+            ],
+            "status": 200,
+            "finishedMs": 325
+          }
+        ],
+        "events": [
+          {
+            "kind": "request",
+            "atMs": 47,
+            "id": 1,
+            "version": "from",
+            "role": "active"
+          },
+          {
+            "kind": "response",
+            "atMs": 50,
+            "id": 1,
+            "status": 200,
+            "version": "from"
+          },
+          {
+            "kind": "request",
+            "atMs": 60,
+            "id": 2,
+            "version": "from",
+            "role": "active"
+          },
+          {
+            "kind": "request",
+            "atMs": 61,
+            "id": 3,
+            "version": "from",
+            "role": "active"
+          },
+          {
+            "kind": "response",
+            "atMs": 67,
+            "id": 3,
+            "status": 200,
+            "version": "from"
+          },
+          {
+            "kind": "response",
+            "atMs": 69,
+            "id": 2,
+            "status": 200,
+            "version": "from"
+          },
+          {
+            "kind": "switch",
+            "atMs": 204,
+            "from": "from",
+            "to": "to"
+          },
+          {
+            "kind": "request",
+            "atMs": 271,
+            "id": 4,
+            "version": "to",
+            "role": "active"
+          },
+          {
+            "kind": "response",
+            "atMs": 274,
+            "id": 4,
+            "status": 404,
+            "version": "to"
+          },
+          {
+            "kind": "request",
+            "atMs": 287,
+            "id": 5,
+            "version": "to",
+            "role": "active"
+          },
+          {
+            "kind": "response",
+            "atMs": 291,
+            "id": 5,
+            "status": 200,
+            "version": "to"
+          },
+          {
+            "kind": "request",
+            "atMs": 316,
+            "id": 6,
+            "version": "to",
+            "role": "active"
+          },
+          {
+            "kind": "request",
+            "atMs": 320,
+            "id": 7,
+            "version": "to",
+            "role": "active"
+          },
+          {
+            "kind": "response",
+            "atMs": 325,
+            "id": 7,
+            "status": 200,
+            "version": "to"
+          },
+          {
+            "kind": "response",
+            "atMs": 327,
+            "id": 6,
+            "status": 200,
+            "version": "to"
+          }
+        ],
+        "errors": [],
+        "errorCount": 0,
+        "unacknowledgedErrorCount": 0,
+        "acknowledgedClientAborts": 0,
+        "pending": 0,
+        "truncated": false,
+        "completedResponsesByPhase": {
+          "from": 3,
+          "to": 4
+        },
+        "outcome": "observed",
+        "unknownReasons": []
+      }
+    },
+    {
+      "scenario": "stale-fixed",
+      "contractPassed": true,
+      "initialBuild": "fixed-A",
+      "final": {
+        "build": "fixed-B",
+        "settingsOpen": true,
+        "draft": "Call on Tuesday about the sample appointment.",
+        "navigationCount": 1,
+        "settingsCopy": "Read-only workspace configuration · fixed-B"
+      },
+      "oldChunk": "settings-YlvpE35Z.js",
+      "newChunk": "settings-BNroqAdX.js",
+      "oldChunk404InB": true,
+      "oldChunk200InA": false,
+      "newChunk200InB": true,
+      "jsErrors": [],
+      "evidence": {
+        "phase": "to",
+        "requests": [
+          {
+            "id": 1,
+            "method": "GET",
+            "pathHash": "c07b2b298ea8e9a877a3",
+            "phase": "from",
+            "kind": "application",
+            "startedMs": 72,
+            "attempts": [
+              {
+                "version": "from",
+                "role": "active",
+                "status": 200
+              }
+            ],
+            "status": 200,
+            "finishedMs": 75
+          },
+          {
+            "id": 2,
+            "method": "GET",
+            "pathHash": "89ed76ffeb3aace5362e",
+            "phase": "from",
+            "kind": "application",
+            "startedMs": 88,
+            "attempts": [
+              {
+                "version": "from",
+                "role": "active",
+                "status": 200
+              }
+            ],
+            "status": 200,
+            "finishedMs": 93
+          },
+          {
+            "id": 3,
+            "method": "GET",
+            "pathHash": "7f20669a33595ac11dcf",
+            "phase": "from",
+            "kind": "application",
+            "startedMs": 90,
+            "attempts": [
+              {
+                "version": "from",
+                "role": "active",
+                "status": 200
+              }
+            ],
+            "status": 200,
+            "finishedMs": 94
+          },
+          {
+            "id": 4,
+            "method": "GET",
+            "pathHash": "385da1cc1753d89bcc73",
+            "phase": "to",
+            "kind": "application",
+            "startedMs": 273,
+            "attempts": [
+              {
+                "version": "to",
+                "role": "active",
+                "status": 404
+              }
+            ],
+            "status": 404,
+            "finishedMs": 275
+          },
+          {
+            "id": 5,
+            "method": "GET",
+            "pathHash": "c07b2b298ea8e9a877a3",
+            "phase": "to",
+            "kind": "application",
+            "startedMs": 286,
+            "attempts": [
+              {
+                "version": "to",
+                "role": "active",
+                "status": 200
+              }
+            ],
+            "status": 200,
+            "finishedMs": 290
+          },
+          {
+            "id": 6,
+            "method": "GET",
+            "pathHash": "100cf1ed6fabb88ebd04",
+            "phase": "to",
+            "kind": "application",
+            "startedMs": 320,
+            "attempts": [
+              {
+                "version": "to",
+                "role": "active",
+                "status": 200
+              }
+            ],
+            "status": 200,
+            "finishedMs": 333
+          },
+          {
+            "id": 7,
+            "method": "GET",
+            "pathHash": "7f20669a33595ac11dcf",
+            "phase": "to",
+            "kind": "application",
+            "startedMs": 322,
+            "attempts": [
+              {
+                "version": "to",
+                "role": "active",
+                "status": 200
+              }
+            ],
+            "status": 200,
+            "finishedMs": 334
+          },
+          {
+            "id": 8,
+            "method": "GET",
+            "pathHash": "e7dc7c7ae433586c941e",
+            "phase": "to",
+            "kind": "application",
+            "startedMs": 345,
+            "attempts": [
+              {
+                "version": "to",
+                "role": "active",
+                "status": 200
+              }
+            ],
+            "status": 200,
+            "finishedMs": 351
+          }
+        ],
+        "events": [
+          {
+            "kind": "request",
+            "atMs": 72,
+            "id": 1,
+            "version": "from",
+            "role": "active"
+          },
+          {
+            "kind": "response",
+            "atMs": 74,
+            "id": 1,
+            "status": 200,
+            "version": "from"
+          },
+          {
+            "kind": "request",
+            "atMs": 88,
+            "id": 2,
+            "version": "from",
+            "role": "active"
+          },
+          {
+            "kind": "request",
+            "atMs": 90,
+            "id": 3,
+            "version": "from",
+            "role": "active"
+          },
+          {
+            "kind": "response",
+            "atMs": 93,
+            "id": 2,
+            "status": 200,
+            "version": "from"
+          },
+          {
+            "kind": "response",
+            "atMs": 94,
+            "id": 3,
+            "status": 200,
+            "version": "from"
+          },
+          {
+            "kind": "switch",
+            "atMs": 228,
+            "from": "from",
+            "to": "to"
+          },
+          {
+            "kind": "request",
+            "atMs": 273,
+            "id": 4,
+            "version": "to",
+            "role": "active"
+          },
+          {
+            "kind": "response",
+            "atMs": 275,
+            "id": 4,
+            "status": 404,
+            "version": "to"
+          },
+          {
+            "kind": "request",
+            "atMs": 286,
+            "id": 5,
+            "version": "to",
+            "role": "active"
+          },
+          {
+            "kind": "response",
+            "atMs": 288,
+            "id": 5,
+            "status": 200,
+            "version": "to"
+          },
+          {
+            "kind": "request",
+            "atMs": 320,
+            "id": 6,
+            "version": "to",
+            "role": "active"
+          },
+          {
+            "kind": "request",
+            "atMs": 322,
+            "id": 7,
+            "version": "to",
+            "role": "active"
+          },
+          {
+            "kind": "response",
+            "atMs": 333,
+            "id": 6,
+            "status": 200,
+            "version": "to"
+          },
+          {
+            "kind": "response",
+            "atMs": 334,
+            "id": 7,
+            "status": 200,
+            "version": "to"
+          },
+          {
+            "kind": "request",
+            "atMs": 345,
+            "id": 8,
+            "version": "to",
+            "role": "active"
+          },
+          {
+            "kind": "response",
+            "atMs": 350,
+            "id": 8,
+            "status": 200,
+            "version": "to"
+          }
+        ],
+        "errors": [],
+        "errorCount": 0,
+        "unacknowledgedErrorCount": 0,
+        "acknowledgedClientAborts": 0,
+        "pending": 0,
+        "truncated": false,
+        "completedResponsesByPhase": {
+          "from": 3,
+          "to": 5
+        },
+        "outcome": "observed",
+        "unknownReasons": []
+      }
+    },
+    {
+      "scenario": "stale-retained",
+      "contractPassed": true,
+      "initialBuild": "broken-A",
+      "final": {
+        "build": "broken-A",
+        "settingsOpen": true,
+        "draft": "Call on Tuesday about the sample appointment.",
+        "navigationCount": 0,
+        "settingsCopy": "Read-only workspace configuration · broken-A"
+      },
+      "oldChunk": "settings-CBFpT_0R.js",
+      "newChunk": "settings-DjycOK35.js",
+      "oldChunk404InB": true,
+      "oldChunk200InA": true,
+      "newChunk200InB": false,
+      "jsErrors": [],
+      "evidence": {
+        "phase": "to",
+        "requests": [
+          {
+            "id": 1,
+            "method": "GET",
+            "pathHash": "6ee43ae172c65bd41cbe",
+            "phase": "from",
+            "kind": "application",
+            "startedMs": 75,
+            "attempts": [
+              {
+                "version": "from",
+                "role": "active",
+                "status": 200
+              }
+            ],
+            "status": 200,
+            "finishedMs": 79
+          },
+          {
+            "id": 2,
+            "method": "GET",
+            "pathHash": "77039bad906200819672",
+            "phase": "from",
+            "kind": "application",
+            "startedMs": 99,
+            "attempts": [
+              {
+                "version": "from",
+                "role": "active",
+                "status": 200
+              }
+            ],
+            "status": 200,
+            "finishedMs": 108
+          },
+          {
+            "id": 3,
+            "method": "GET",
+            "pathHash": "36184062444646fe49cb",
+            "phase": "from",
+            "kind": "application",
+            "startedMs": 102,
+            "attempts": [
+              {
+                "version": "from",
+                "role": "active",
+                "status": 200
+              }
+            ],
+            "status": 200,
+            "finishedMs": 109
+          },
+          {
+            "id": 4,
+            "method": "GET",
+            "pathHash": "9fde6824637baebba252",
+            "phase": "to",
+            "kind": "asset",
+            "startedMs": 289,
+            "attempts": [
+              {
+                "version": "to",
+                "role": "active",
+                "status": 404
+              },
+              {
+                "version": "from",
+                "role": "retained",
+                "status": 200
+              }
+            ],
+            "status": 200,
+            "finishedMs": 295
+          }
+        ],
+        "events": [
+          {
+            "kind": "request",
+            "atMs": 75,
+            "id": 1,
+            "version": "from",
+            "role": "active"
+          },
+          {
+            "kind": "response",
+            "atMs": 79,
+            "id": 1,
+            "status": 200,
+            "version": "from"
+          },
+          {
+            "kind": "request",
+            "atMs": 100,
+            "id": 2,
+            "version": "from",
+            "role": "active"
+          },
+          {
+            "kind": "request",
+            "atMs": 102,
+            "id": 3,
+            "version": "from",
+            "role": "active"
+          },
+          {
+            "kind": "response",
+            "atMs": 108,
+            "id": 2,
+            "status": 200,
+            "version": "from"
+          },
+          {
+            "kind": "response",
+            "atMs": 108,
+            "id": 3,
+            "status": 200,
+            "version": "from"
+          },
+          {
+            "kind": "switch",
+            "atMs": 231,
+            "from": "from",
+            "to": "to"
+          },
+          {
+            "kind": "request",
+            "atMs": 290,
+            "id": 4,
+            "version": "to",
+            "role": "active"
+          },
+          {
+            "kind": "response",
+            "atMs": 293,
+            "id": 4,
+            "status": 404,
+            "version": "to"
+          },
+          {
+            "kind": "request",
+            "atMs": 293,
+            "id": 4,
+            "version": "from",
+            "role": "retained"
+          },
+          {
+            "kind": "response",
+            "atMs": 295,
+            "id": 4,
+            "status": 200,
+            "version": "from"
+          }
+        ],
+        "errors": [],
+        "errorCount": 0,
+        "unacknowledgedErrorCount": 0,
+        "acknowledgedClientAborts": 0,
+        "pending": 0,
+        "truncated": false,
+        "completedResponsesByPhase": {
+          "from": 3,
+          "to": 1
+        },
+        "outcome": "observed",
+        "unknownReasons": []
+      }
+    }
+  ]
+}

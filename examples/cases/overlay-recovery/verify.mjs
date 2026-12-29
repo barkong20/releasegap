@@ -109,5 +109,5 @@ for (const scenario of [
     await context.close();await run.close();await from.close();await to.close();
   }
 }
-await writeFile(resolve(artifact,'results.json'),JSON.stringify({browser:browser.version(),vite:'7.2.2',results},null,2));
+await writeFile(resolve(artifact,'results.json'),JSON.stringify({browser:browser.version(),vite:JSON.parse(await readFile(resolve(root,'package.json'),'utf8')).devDependencies.vite,results},null,2));
 }finally{await browser.close();}

@@ -6,7 +6,7 @@
 
 An original, fictional Vite app with a read-only settings overlay and an unsaved
 draft. **Mechanism reproduction, not a run of the Rakazo app**. Four distinct
-Vite 7.2.2 production builds and a real missing hashed chunk reproduce
+Vite 7.3.8 production builds and a real missing hashed chunk reproduce
 `vite:preloadError`; the negative path reloads the app, while the positive app
 control implements one-shot recovery.
 
@@ -42,13 +42,15 @@ the retained final evidence. The test also verifies the recovery action is
 one-shot: a later manual refresh does not reopen the overlay. Intentionally
 negative app cases are not counted as application passes.
 
-[Browser report](evidence/verified/results.json)
+[Browser report (Vite 7.3.8)](evidence/verified/vite-7.3.8/results.json)
 
 | Draft before deployment | Lost after reload | Correct recovery |
 | --- | --- | --- |
-| ![Unsaved draft](evidence/verified/stale-broken-before.png) | ![Draft lost](evidence/verified/stale-broken-after.png) | ![Draft and overlay restored](evidence/verified/stale-fixed-after.png) |
+| ![Unsaved draft](evidence/verified/vite-7.3.8/stale-broken-before.png) | ![Draft lost](evidence/verified/vite-7.3.8/stale-broken-after.png) | ![Draft and overlay restored](evidence/verified/vite-7.3.8/stale-fixed-after.png) |
 
 The screenshots and report use only fictional local data. Draft preservation
 is an additional hypothetical app contract; this is not a claim about arbitrary
 unsaved fields in the upstream report. Production CDN, service workers, real
 transactions, original app behavior and storage failure modes were not tested.
+
+The first alpha used Vite 7.2.2; [its original recorded evidence](evidence/verified/results.json) is retained unmodified for reproducibility. The fixture was upgraded to the patched Vite 7.3.8 line on main and all four outcomes were retested. The historical screenshots beside this original report remain separate from the current-version captures.
