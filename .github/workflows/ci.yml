@@ -7,9 +7,10 @@ permissions:
 jobs:
   core:
     name: Core · Node ${{ matrix.node }}
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 10
     strategy:
+      fail-fast: false
       matrix:
         node: [22, 24]
     steps:
@@ -27,9 +28,10 @@ jobs:
       - run: npm run test:browser
   case:
     name: Case · ${{ matrix.case }}
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 10
     strategy:
+      fail-fast: false
       matrix:
         case: [tanstack-chunk-recovery, overlay-recovery]
     steps:
