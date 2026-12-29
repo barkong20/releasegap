@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="390" viewBox="0 0 1200 390" role="img" aria-labelledby="title desc">
+<title id="title">ReleaseGap: test the deploy, not just the build.</title>
+<desc id="desc">Two release routes connect to one retained browser, exposing regressions across a version switch.</desc>
+<defs>
+  <pattern id="grid" width="25" height="25" patternUnits="userSpaceOnUse"><path d="M25 0H0V25" fill="none" stroke="#ffffff" stroke-opacity=".045"/></pattern>
+</defs>
+<rect width="1200" height="390" fill="#191b1c" rx="10"/>
+<rect x="1" y="1" width="1198" height="388" fill="url(#grid)" rx="9"/>
+<path d="M720 0V390" stroke="#f3f0e7" stroke-opacity=".12"/>
+<g transform="translate(58 51)">
+  <rect width="43" height="43" fill="#2b2d2c" stroke="#4b4c48" rx="7"/>
+  <path d="M8 13H20V21H35 M8 31H20V23H35" fill="none" stroke="#f4f0e7" stroke-width="3.5"/>
+  <path d="M20 13V31" stroke="#ff6b35" stroke-width="3.5"/>
+  <text x="57" y="31" font-size="29" font-weight="650" font-family="Arial,Helvetica,sans-serif" letter-spacing="-1" fill="#f3f0e7">releasegap</text>
+  <text x="0" y="109" font-size="17" font-family="monospace" fill="#ffa384" letter-spacing="2">BROWSER DEPLOYMENT TESTING</text>
+  <text x="0" y="172" font-size="62" font-weight="650" letter-spacing="-2.4" fill="#f3f0e7" font-family="Arial,Helvetica,sans-serif">Test the deploy,</text>
+  <text x="0" y="238" font-size="62" font-weight="650" letter-spacing="-2.4" fill="#f3f0e7" font-family="Arial,Helvetica,sans-serif">not just the build.</text>
+  <text x="0" y="286" font-size="19" fill="#b7b9b2" font-family="Arial,Helvetica,sans-serif">Keep a real browser tab open across two real releases.</text>
+</g>
+<g transform="translate(760 53)" font-family="monospace">
+  <rect x="30" y="0" width="340" height="79" rx="6" fill="#252825" stroke="#4b514b"/>
+  <circle cx="49" cy="18" r="3" fill="#cbd4c8"/>
+  <text x="61" y="23" fill="#adb4aa" font-size="13">SAME BROWSER ORIGIN</text>
+  <rect x="48" y="37" width="301" height="24" rx="3" fill="#343934"/>
+  <text x="58" y="54" fill="#dedfd7" font-size="13">127.0.0.1:4317</text>
+  <path d="M200 79V123" stroke="#f3f0e7" stroke-opacity=".65" stroke-width="2"/>
+  <circle cx="200" cy="123" fill="#ff6b35" r="7"/>
+  <path d="M200 123H80V180M200 123H320V180" stroke="#b4b6ad" stroke-width="2" fill="none"/>
+  <path d="M200 123H320V180" stroke="#ff6b35" stroke-width="3" fill="none"/>
+  <text x="220" y="112" fill="#ff9974" font-size="11">SWITCH</text>
+  <rect x="0" y="180" width="163" height="94" rx="5" fill="#252825" stroke="#50544d"/>
+  <rect x="240" y="180" width="163" height="94" rx="5" fill="#2a2824" stroke="#ff6b35"/>
+  <text x="16" y="212" fill="#f3f0e7" font-size="18" font-weight="bold">Build A</text><text x="16" y="239" fill="#b4b6ad" font-size="12">previous release</text>
+  <text x="256" y="212" fill="#f3f0e7" font-size="18" font-weight="bold">Build B</text><text x="256" y="239" fill="#ff9974" font-size="12">active route</text>
+  <circle cx="145" cy="198" r="4" fill="#777d71"/>
+  <circle cx="385" cy="198" r="4" fill="#ff6b35"/>
+</g>
+<text x="1161" y="376" font-family="monospace" font-size="11" fill="#8d9189" text-anchor="end">01 / RELEASE REHEARSAL</text>
+</svg>

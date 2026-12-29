@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Workspace · deployment recovery fixture</title>
+  </head>
+  <body>
+    <main id="app">
+      <header><span class="brand">Workspace</span><span class="version" id="version"></span></header>
+      <section>
+        <p class="eyebrow">LOCAL TEST FIXTURE</p>
+        <h1>Project notes</h1>
+        <p>Review this workspace's configuration without losing a note.</p>
+        <label for="draft">Unsaved note</label>
+        <textarea id="draft" rows="4" placeholder="Type a note..."></textarea>
+        <button id="settings" type="button">Open settings</button>
+      </section>
+      <aside id="overlay" hidden aria-labelledby="overlay-title" role="region">
+        <h2 id="overlay-title">Settings</h2>
+        <p id="overlay-copy"></p>
+        <button id="close" type="button">Close settings</button>
+      </aside>
+    </main>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

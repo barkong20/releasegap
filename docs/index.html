@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ReleaseGap — Test the deploy, not just the build</title>
+<meta name="description" content="Rehearse your deployment with a real browser session across two real builds. Catch stale-tab regressions locally with Playwright.">
+<meta name="theme-color" content="#f4f1e8">
+<link rel="icon" type="image/svg+xml" href="assets/mark.svg">
+<link rel="stylesheet" href="style.css">
+<script src="app.js" defer></script>
+</head>
+<body>
+<a href="#main" class="skip">Skip to content</a>
+<header class="mast"><div class="wrap nav">
+<a href="./" class="wordmark" aria-label="ReleaseGap home"><img src="assets/mark.svg" alt="" width="34" height="34"><span>releasegap</span></a>
+<nav aria-label="Main navigation"><a href="#rehearsal">Rehearsal</a><a href="#quickstart">Quickstart</a><a href="#evidence">Evidence</a></nav>
+<a class="nav-github" href="https://github.com/barkong20/releasegap">GitHub <span aria-hidden="true">↗</span></a>
+</div></header>
+<main id="main">
+<section class="wrap introduction">
+<div class="hero-text"><div class="eyebrow"><span class="signal"></span> Open source <span class="flag">Alpha</span></div>
+<h1>Test the deploy,<br>not just the <span>build.</span></h1>
+<p>Keep a real browser tab open while you switch between two real builds. Catch the regressions that fresh-page tests miss.</p>
+<div class="hero-actions"><a class="button primary" href="#quickstart">Get started <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12m-5-5 5 5-5 5"/></svg></a><a class="button outline" href="#rehearsal">Try the rehearsal</a></div>
+</div>
+<aside class="hero-aside"><span class="overline">THE PROBLEM</span><p>The new release is healthy.<br>The old tab isn't.</p><div class="mini-graph" aria-hidden="true"><span>BUILD A</span><i></i><b></b><i></i><span>BUILD B</span></div><span class="aside-note">A single browser session.<br>A change in what the server serves.</span></aside>
+</section>
+<section id="rehearsal" class="wrap rehearsal">
+<div class="board">
+<header class="board-head"><div><span class="indicator"><i></i> LOCAL REHEARSAL</span><h2>One tab. Two versions.</h2></div><div class="simulation">INTERACTIVE ILLUSTRATION <span>· not a live test</span></div></header>
+<div class="board-app" data-stage="0" data-policy="drop">
+<div class="diagram">
+<div class="browser-frame"><div class="window-bar"><div class="window-dots"><i></i><i></i><i></i></div><span class="address">127.0.0.1:4317</span><span class="build-label">TAB A</span></div><div class="browser-body"><div class="mock-brand"><div class="mock-icon">N</div><span>Notes</span><span class="mock-version">v1</span></div><div class="mock-heading">Project notes</div><div class="mock-copy">A draft is open in this tab.</div><div class="draft">Review the launch checklist.<span class="caret"></span></div><button class="mock-button" id="mock-settings" type="button" disabled>Open settings <span aria-hidden="true">↗</span></button><div class="browser-result" aria-live="polite">Waiting for deployment</div></div></div>
+<div class="route-column" aria-hidden="true"><span class="relay-label">RELEASEGAP</span><div class="route-trunk"><span class="packet"></span></div><svg class="branch" viewBox="0 0 180 100" preserveAspectRatio="none"><path class="path-a" d="M0 50H65V22H180"/><path class="path-b" d="M0 50H65V78H180"/><circle cx="65" cy="50" r="5"/><g class="route-pulse" opacity="0"><circle cx="0" cy="50" r="3.5" fill="#ffb28e"/></g></svg></div>
+<div class="builds"><div class="build a"><div class="build-row"><span class="build-letter">A</span><span>Build A</span><i></i></div><p>Previous release</p><code>settings-A.js</code></div><div class="build b"><div class="build-row"><span class="build-letter">B</span><span>Build B</span><i></i></div><p>New release</p><code>settings-B.js</code></div></div>
+</div>
+<div class="controlbar">
+<fieldset><legend>Old assets</legend><div class="segmented"><label><input type="radio" name="policy" value="drop" checked><span>Remove</span></label><label><input type="radio" name="policy" value="retain"><span>Retain</span></label></div></fieldset>
+<div class="run-controls"><button class="reset" type="button" id="reset" aria-label="Reset rehearsal">↺ <span>Reset</span></button><button type="button" id="advance" class="run">Deploy B <span aria-hidden="true">→</span></button></div>
+</div>
+<div class="trace"><div class="trace-head"><span>REQUEST LOG</span><span class="trace-status" id="trace-status">READY</span></div><ol id="event-log" aria-live="polite"><li><span class="timestamp">00</span><span class="verb">GET</span><span class="event-url">/</span><span class="event-build">A</span><span class="event-code good">200</span></li></ol><div class="trace-result" id="trace-result">Deploy B, then request the settings module from the old tab.</div></div>
+</div></div>
+<p class="caption"><span class="small-index">01</span> Choose an asset policy and walk through the simulated request. For real browser output, <a href="#evidence">see the recorded validation</a>.</p>
+</section>
+<section class="wrap workflow" aria-labelledby="workflow-title"><div class="section-intro"><span class="section-index">02 / HOW IT WORKS</span><h2 id="workflow-title">The gap between<br>two passing builds.</h2><p>Use your existing test runner and assert what a real user experiences across the switch.</p></div>
+<div class="steps"><article><span>01</span><h3>Open the old release.</h3><p>Start two loopback servers with distinct build artifacts. Navigate once, through ReleaseGap's stable origin.</p></article><article><span>02</span><h3>Switch the upstream.</h3><p>Redirect new requests to the new release without refreshing the browser or losing its state.</p></article><article><span>03</span><h3>Test the user journey.</h3><p>Assert that work survives, review the request evidence, and distinguish an app failure from an inconclusive rehearsal.</p></article></div></section>
+<section id="quickstart" class="quickstart"><div class="wrap quick-grid"><div class="section-intro"><span class="section-index">03 / QUICKSTART</span><h2>Your tests.<br>One extra switch.</h2><p>ReleaseGap is a small TypeScript library with no runtime dependencies. It works alongside Playwright and your existing local builds.</p><div class="install-panel"><div class="install-head"><strong>Install the alpha</strong><button id="copy-install" type="button" aria-label="Copy install command">Copy</button></div><div class="install-command"><span aria-hidden="true">$</span><code id="install-command">npm i -D https://github.com/barkong20/releasegap/releases/download/v0.1.0-alpha.0/releasegap-0.1.0-alpha.0.tgz</code></div><p class="install-note">Pinned <a href="https://github.com/barkong20/releasegap/releases/tag/v0.1.0-alpha.0">GitHub release</a> artifact. If unavailable, <a href="https://github.com/barkong20/releasegap#readme">install from source</a>.</p><span class="sr" id="install-status" role="status"></span></div><a class="button outline" href="https://github.com/barkong20/releasegap/blob/main/docs/api.md">Read the full API <span aria-hidden="true">↗</span></a><p class="requirement">Node.js 22.12+ · HTTP loopback · MIT</p></div>
+<div class="codepanel"><div class="code-head"><span>deployment.spec.ts</span><button id="copy" type="button" aria-label="Copy sample code">Copy</button></div><pre><code id="sample"><span class="p">import</span> { test, expect } <span class="p">from</span> <span class="s">'@playwright/test'</span>;
+<span class="p">import</span> { releaseGap } <span class="p">from</span> <span class="s">'releasegap'</span>;
+
+<span class="f">test</span>(<span class="s">'draft survives a deploy'</span>, <span class="p">async</span> ({ page }) =&gt; {
+  <span class="p">const</span> run = <span class="p">await</span> releaseGap.<span class="f">start</span>({
+    from: <span class="s">'http://127.0.0.1:4101'</span>,
+    to: <span class="s">'http://127.0.0.1:4102'</span>,
+  });
+  <span class="p">try</span> {
+    <span class="p">await</span> page.<span class="f">goto</span>(run.origin);
+    <span class="p">await</span> page.<span class="f">getByRole</span>(<span class="s">'textbox'</span>)
+      .<span class="f">fill</span>(<span class="s">'My draft'</span>);
+    run.<span class="f">switchTo</span>(<span class="s">'to'</span>);
+    <span class="p">await</span> page.<span class="f">getByRole</span>(<span class="s">'button'</span>, {
+      name: <span class="s">'Save'</span>
+    }).<span class="f">click</span>();
+    <span class="p">await</span> <span class="f">expect</span>(page.<span class="f">getByText</span>(<span class="s">'Saved'</span>))
+      .<span class="f">toBeVisible</span>();
+    <span class="c">// Assert the persisted value in your test store.</span>
+    <span class="p">await</span> expect.<span class="f">poll</span>(() =&gt;
+      run.<span class="f">evidence</span>().pending
+    ).<span class="f">toBe</span>(0);
+    run.<span class="f">assertHealthy</span>();
+  } <span class="p">finally</span> {
+    <span class="p">await</span> run.<span class="f">close</span>();
+  }
+});</code></pre><span class="sr" id="copy-status" role="status"></span></div></div></section>
+<section id="evidence" class="wrap evidence"><div class="section-intro"><span class="section-index">04 / VALIDATION</span><h2>Not just a diagram.</h2><p>Real builds. Real browser responses. A reproduced historical regression.</p></div>
+<div class="evidence-grid"><div class="proof"><a href="assets/browser-proof.png" aria-label="Open full-size browser validation screenshots"><img src="assets/browser-proof.png" width="1600" height="940" loading="lazy" alt="Four actual browser screenshots: old release A, ChunkLoadError on stale tab, recovery to release B using a local classifier patch, and successful retained assets on A."></a><div class="proof-caption">Recorded local browser validation · Chromium 143 · TanStack Router 1.167.1 · Rspack 1.7.3 · <a href="assets/browser-proof.png">View full size</a></div></div><div class="evidence-detail"><span class="case-label">CASE 01</span><h3>Stale chunk, real failure.</h3><p>Fresh A and B pass. After deploying B, the old tab requests a missing settings module and fails. A local proposed patch recovers to B; retained old assets work without refreshing.</p><a href="https://github.com/TanStack/router/issues/7633">Original issue #7633 ↗</a><div class="rule"></div><span class="case-label">CASE 02</span><h3>Lost draft on reload.</h3><p>A separately authored Vite fixture demonstrates the mechanism behind a reported lost-click regression, with a draft preserved by recovery. It is not a run of the original app.</p><a href="https://github.com/elie222/rakazo/issues/1532">Reported issue #1532 ↗</a></div></div>
+<div class="scope"><strong>Built for local rehearsal.</strong><p>Transport evidence doesn't prove business correctness or production CDN behavior. Test your own application invariants. The alpha supports plain HTTP local targets; it is not a production deployment service.</p></div>
+</section>
+</main>
+<footer><div class="wrap foot"><a class="wordmark" href="./"><img src="assets/mark.svg" alt="" width="28" height="28"><span>releasegap</span></a><span>Open source. Test the deploy.</span><a href="https://github.com/barkong20/releasegap">Source on GitHub ↗</a></div></footer>
+</body></html>

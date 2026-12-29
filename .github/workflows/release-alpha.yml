@@ -1,0 +1,73 @@
+name: Publish alpha to npm
+# Manual only. Configure npm trusted publisher and GitHub environment approval
+# before using, then dispatch on the matching signed release tag.
+on:
+  workflow_dispatch:
+    inputs:
+      confirmation:
+        description: "Type publish-alpha to confirm this already-reviewed release"
+        type: string
+        required: true
+permissions:
+  contents: read
+jobs:
+  verify:
+    if: inputs.confirmation == 'publish-alpha'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+      - name: Check release ref and package
+        run: |
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import { readFileSync } from 'node:fs';
+          const pkg = JSON.parse(readFileSync('package.json', 'utf8'));
+          assert.equal(process.env.GITHUB_REF, 'refs/tags/v' + pkg.version);
+          assert.equal(pkg.name, 'releasegap');
+          assert.equal(pkg.private, undefined);
+          assert.match(pkg.version, /^\d+\.\d+\.\d+-alpha\.\d+$/);
+          assert.equal(pkg.repository.url, 'git+https://github.com/barkong20/releasegap.git');
+          assert.equal(pkg.publishConfig.tag, 'alpha');
+          JS
+      - run: npm ci --ignore-scripts
+      - run: npm test
+      - run: npm run test:package
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:browser
+  publish:
+    needs: verify
+    if: inputs.confirmation == 'publish-alpha'
+    runs-on: ubuntu-latest
+    environment: npm-release
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          # No dependency cache or long-lived npm token in publishing job.
+      - run: npm ci --ignore-scripts
+      - run: npm run build
+      - name: Verify trusted publishing CLI version
+        run: |
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import { execFileSync } from 'node:child_process';
+          const version = execFileSync('npm', ['--version'], {encoding:'utf8'}).trim();
+          const [major,minor,patch] = version.split('.').map(Number);
+          assert.ok(major > 11 || (major === 11 && (minor > 5 || (minor === 5 && patch >= 1))), 'npm >=11.5.1 required for trusted publishing');
+          console.log('npm', version);
+          JS
+      - name: Publish alpha (trusted publisher)
+        run: npm publish --ignore-scripts --access public --tag alpha --provenance

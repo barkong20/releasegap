@@ -1,0 +1,18 @@
+{
+  "name": "releasegap-tanstack-current-case",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node verify.mjs"
+  },
+  "devDependencies": {
+    "@rspack/core": "1.7.3",
+    "@tanstack/react-router": "1.172.1",
+    "@tanstack/router-core": "1.173.1",
+    "react": "19.2.3",
+    "react-dom": "19.2.3",
+    "playwright": "1.58.2"
+  },
+  "license": "MIT"
+}

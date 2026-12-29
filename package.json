@@ -1,0 +1,65 @@
+{
+  "name": "releasegap",
+  "version": "0.1.0-alpha.0",
+  "description": "Rehearse a deployment with real browser sessions and two real builds.",
+  "type": "module",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "license": "MIT",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    }
+  },
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist",
+    "src",
+    "README.md",
+    "LICENSE",
+    "SECURITY.md",
+    "CONTRIBUTING.md",
+    "docs/api.md",
+    "docs/assets/hero.svg",
+    "THIRD_PARTY.md",
+    "CHANGELOG.md"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "npm run build && node --test tests/*.test.mjs",
+    "test:browser": "npm run build && playwright test --config playwright.config.ts",
+    "check": "npm test && npm run test:browser",
+    "prepack": "npm run build",
+    "test:package": "npm run build && node scripts/smoke-package.mjs"
+  },
+  "devDependencies": {
+    "@types/node": "24.19.5",
+    "typescript": "5.9.3",
+    "@playwright/test": "1.66.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/barkong20/releasegap.git"
+  },
+  "homepage": "https://github.com/barkong20/releasegap#readme",
+  "bugs": {
+    "url": "https://github.com/barkong20/releasegap/issues"
+  },
+  "keywords": [
+    "playwright",
+    "deployment",
+    "testing",
+    "release",
+    "version-skew",
+    "e2e",
+    "browser",
+    "integration-testing"
+  ],
+  "publishConfig": {
+    "access": "public",
+    "tag": "alpha"
+  }
+}

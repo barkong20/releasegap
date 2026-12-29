@@ -1,0 +1,58 @@
+name: Test
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  core:
+    name: Core · Node ${{ matrix.node }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      matrix:
+        node: [22, 24]
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v5
+        with:
+          node-version: ${{ matrix.node }}
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - run: npm test
+      - run: npm run test:package
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:browser
+  case:
+    name: Case · ${{ matrix.case }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      matrix:
+        case: [tanstack-chunk-recovery, overlay-recovery]
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            examples/cases/${{ matrix.case }}/package-lock.json
+      - run: npm ci --ignore-scripts
+      - run: npm run build
+      - run: npm ci --ignore-scripts
+        working-directory: examples/cases/${{ matrix.case }}
+      - run: npx playwright install --with-deps chromium
+        working-directory: examples/cases/${{ matrix.case }}
+      - run: npm run build
+        working-directory: examples/cases/${{ matrix.case }}
+      - run: npm test
+        working-directory: examples/cases/${{ matrix.case }}
+      - if: matrix.case == 'tanstack-chunk-recovery'
+        run: npm test -- --core
+        working-directory: examples/cases/${{ matrix.case }}

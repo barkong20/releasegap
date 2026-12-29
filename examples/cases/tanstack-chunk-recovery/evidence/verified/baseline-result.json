@@ -1,0 +1,328 @@
+{
+  "engine": "baseline",
+  "browser": "143.0.7499.0",
+  "node": "v24.24.0",
+  "tanstack": "1.167.1",
+  "rspack": "1.7.3",
+  "source": "https://github.com/TanStack/router/issues/7633",
+  "patch": "Reporter-proposed error.name === ChunkLoadError classifier; not claimed upstream release",
+  "runs": [
+    {
+      "caseName": "fresh-A",
+      "patch": "original",
+      "loadedRelease": "Release A",
+      "finalRelease": "Release A",
+      "outcome": "loaded",
+      "errorName": null,
+      "errorMessage": null,
+      "settingsRelease": "Settings from release A",
+      "documents": [
+        "/"
+      ],
+      "loadedDocuments": 1,
+      "responses": [
+        {
+          "path": "/",
+          "status": 200,
+          "resourceType": "document",
+          "build": "original-A"
+        },
+        {
+          "path": "/assets/main.dc7ce9e036b6.js",
+          "status": 200,
+          "resourceType": "script",
+          "build": "original-A"
+        },
+        {
+          "path": "/assets/settings.ff4f6fbb9491.js",
+          "status": 200,
+          "resourceType": "script",
+          "build": "original-A"
+        }
+      ],
+      "errors": [],
+      "consoleErrors": [],
+      "requestFailures": [],
+      "expected": "loaded",
+      "oldChunk": "settings.ff4f6fbb9491.js",
+      "newChunk": "settings.dde23e731b77.js",
+      "oldChunkSha256": "83272a179a2b1748a5aee1bfe07126cc985340434de06f219f4bd0b2e6838968",
+      "newChunkSha256": "81c705bee4925efc144cbf23b943f5cbfdcbe25c3b6ecd176a8517b658be8907",
+      "routing": [
+        {
+          "version": "from",
+          "path": "/",
+          "status": 200
+        },
+        {
+          "version": "from",
+          "path": "/assets/main.dc7ce9e036b6.js",
+          "status": 200
+        },
+        {
+          "version": "from",
+          "path": "/assets/settings.ff4f6fbb9491.js",
+          "status": 200
+        }
+      ]
+    },
+    {
+      "caseName": "fresh-B",
+      "patch": "original",
+      "loadedRelease": "Release B",
+      "finalRelease": "Release B",
+      "outcome": "loaded",
+      "errorName": null,
+      "errorMessage": null,
+      "settingsRelease": "Settings from release B",
+      "documents": [
+        "/"
+      ],
+      "loadedDocuments": 1,
+      "responses": [
+        {
+          "path": "/",
+          "status": 200,
+          "resourceType": "document",
+          "build": "original-B"
+        },
+        {
+          "path": "/assets/main.5853dbeebbcb.js",
+          "status": 200,
+          "resourceType": "script",
+          "build": "original-B"
+        },
+        {
+          "path": "/assets/settings.dde23e731b77.js",
+          "status": 200,
+          "resourceType": "script",
+          "build": "original-B"
+        }
+      ],
+      "errors": [],
+      "consoleErrors": [],
+      "requestFailures": [],
+      "expected": "loaded",
+      "oldChunk": "settings.ff4f6fbb9491.js",
+      "newChunk": "settings.dde23e731b77.js",
+      "oldChunkSha256": "83272a179a2b1748a5aee1bfe07126cc985340434de06f219f4bd0b2e6838968",
+      "newChunkSha256": "81c705bee4925efc144cbf23b943f5cbfdcbe25c3b6ecd176a8517b658be8907",
+      "routing": [
+        {
+          "version": "to",
+          "path": "/",
+          "status": 200
+        },
+        {
+          "version": "to",
+          "path": "/assets/main.5853dbeebbcb.js",
+          "status": 200
+        },
+        {
+          "version": "to",
+          "path": "/assets/settings.dde23e731b77.js",
+          "status": 200
+        }
+      ]
+    },
+    {
+      "caseName": "stale",
+      "patch": "original",
+      "loadedRelease": "Release A",
+      "finalRelease": "Release A",
+      "outcome": "error",
+      "errorName": "ChunkLoadError",
+      "errorMessage": "Loading chunk 929 failed.\n(error: <origin>/assets/settings.ff4f6fbb9491.js)",
+      "settingsRelease": null,
+      "documents": [
+        "/"
+      ],
+      "loadedDocuments": 1,
+      "responses": [
+        {
+          "path": "/",
+          "status": 200,
+          "resourceType": "document",
+          "build": "original-A"
+        },
+        {
+          "path": "/assets/main.dc7ce9e036b6.js",
+          "status": 200,
+          "resourceType": "script",
+          "build": "original-A"
+        },
+        {
+          "path": "/assets/settings.ff4f6fbb9491.js",
+          "status": 404,
+          "resourceType": "script",
+          "build": "original-B"
+        }
+      ],
+      "errors": [],
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)",
+        "ChunkLoadError: Loading chunk 929 failed.\n(error: <origin>/assets/settings.ff4f6fbb9491.js)\n    at __webpack_require__.f.j (<origin>/assets/main.dc7ce9e036b6.js:17673:16)\n    at <origin>/assets/main.dc7ce9e036b6.js:17541:30\n    at Array.reduce (<anonymous>)\n    at __webpack_require__.e (<origin>/assets/main.dc7ce9e036b6.js:17540:38)\n    at <origin>/assets/main.dc7ce9e036b6.js:24897:145\n    at Lazy.load [as preload] (<origin>/assets/main.dc7ce9e036b6.js:24484:21)\n    at <origin>/assets/main.dc7ce9e036b6.js:22369:85\n    at Array.map (<anonymous>)\n    at preloadRouteComponents (<origin>/assets/main.dc7ce9e036b6.js:22369:41)\n    at <origin>/assets/main.dc7ce9e036b6.js:22388:33"
+      ],
+      "requestFailures": [
+        {
+          "path": "/assets/settings.ff4f6fbb9491.js",
+          "resourceType": "script",
+          "error": "net::ERR_ABORTED"
+        }
+      ],
+      "expected": "error",
+      "oldChunk": "settings.ff4f6fbb9491.js",
+      "newChunk": "settings.dde23e731b77.js",
+      "oldChunkSha256": "83272a179a2b1748a5aee1bfe07126cc985340434de06f219f4bd0b2e6838968",
+      "newChunkSha256": "81c705bee4925efc144cbf23b943f5cbfdcbe25c3b6ecd176a8517b658be8907",
+      "routing": [
+        {
+          "version": "from",
+          "path": "/",
+          "status": 200
+        },
+        {
+          "version": "from",
+          "path": "/assets/main.dc7ce9e036b6.js",
+          "status": 200
+        },
+        {
+          "version": "to",
+          "path": "/assets/settings.ff4f6fbb9491.js",
+          "status": 404
+        }
+      ],
+      "manualRecovery": {
+        "finalRelease": "Release B",
+        "settingsRelease": "Settings from release B",
+        "documents": [
+          "/",
+          "/settings"
+        ],
+        "loadedDocuments": 2
+      }
+    },
+    {
+      "caseName": "fixed",
+      "patch": "patched",
+      "loadedRelease": "Release A",
+      "finalRelease": "Release B",
+      "outcome": "loaded",
+      "errorName": null,
+      "errorMessage": null,
+      "settingsRelease": "Settings from release B",
+      "documents": [
+        "/",
+        "/settings"
+      ],
+      "loadedDocuments": 2,
+      "responses": [
+        {
+          "path": "/",
+          "status": 200,
+          "resourceType": "document",
+          "build": "patched-A"
+        },
+        {
+          "path": "/assets/main.25187175fccc.js",
+          "status": 200,
+          "resourceType": "script",
+          "build": "patched-A"
+        },
+        {
+          "path": "/assets/settings.ff4f6fbb9491.js",
+          "status": 404,
+          "resourceType": "script",
+          "build": "patched-B"
+        },
+        {
+          "path": "/settings",
+          "status": 200,
+          "resourceType": "document",
+          "build": "patched-B"
+        },
+        {
+          "path": "/assets/main.9f980bc59297.js",
+          "status": 200,
+          "resourceType": "script",
+          "build": "patched-B"
+        },
+        {
+          "path": "/assets/settings.dde23e731b77.js",
+          "status": 200,
+          "resourceType": "script",
+          "build": "patched-B"
+        }
+      ],
+      "errors": [],
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)"
+      ],
+      "requestFailures": [
+        {
+          "path": "/assets/settings.ff4f6fbb9491.js",
+          "resourceType": "script",
+          "error": "net::ERR_ABORTED"
+        },
+        {
+          "path": "/settings",
+          "resourceType": "document",
+          "error": "net::ERR_ABORTED"
+        },
+        {
+          "path": "/settings",
+          "resourceType": "document",
+          "error": "net::ERR_ABORTED"
+        }
+      ],
+      "expected": "loaded",
+      "oldChunk": "settings.ff4f6fbb9491.js",
+      "newChunk": "settings.dde23e731b77.js",
+      "oldChunkSha256": "83272a179a2b1748a5aee1bfe07126cc985340434de06f219f4bd0b2e6838968",
+      "newChunkSha256": "81c705bee4925efc144cbf23b943f5cbfdcbe25c3b6ecd176a8517b658be8907",
+      "routing": [
+        {
+          "version": "from",
+          "path": "/",
+          "status": 200
+        },
+        {
+          "version": "from",
+          "path": "/assets/main.25187175fccc.js",
+          "status": 200
+        },
+        {
+          "version": "to",
+          "path": "/assets/settings.ff4f6fbb9491.js",
+          "status": 404
+        },
+        {
+          "version": "to",
+          "path": "/settings",
+          "status": 200
+        },
+        {
+          "version": "to",
+          "path": "/settings",
+          "status": 200
+        },
+        {
+          "version": "to",
+          "path": "/settings",
+          "status": 200
+        },
+        {
+          "version": "to",
+          "path": "/assets/main.9f980bc59297.js",
+          "status": 200
+        },
+        {
+          "version": "to",
+          "path": "/assets/settings.dde23e731b77.js",
+          "status": 200
+        }
+      ]
+    }
+  ],
+  "status": "PASS (all expected outcomes observed; original stale case is an application failure)"
+}

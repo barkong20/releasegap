@@ -1,0 +1,8 @@
+node_modules/
+dist/
+test-results/
+playwright-report/
+*.tgz
+
+examples/cases/*/evidence/runs/
+examples/cases/*/builds/
