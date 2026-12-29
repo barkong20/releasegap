@@ -10,6 +10,8 @@ Two fresh builds can both pass CI while a customer who opened the previous relea
 
 **Local · TypeScript · Playwright-compatible · Zero runtime dependencies · MIT**
 
+[Interactive demo](https://barkong20.github.io/releasegap/) · [Alpha release](https://github.com/barkong20/releasegap/releases/tag/v0.1.0-alpha.0)
+
 ## Quickstart
 
 Node.js 22.12+ and two independently built versions of your app.
@@ -72,9 +74,9 @@ Two runnable browser regression cases are included. Each uses independently buil
 | Case | Verified result |
 | --- | --- |
 | [TanStack Router / Rspack](https://github.com/barkong20/releasegap/blob/v0.1.0-alpha.0/examples/cases/tanstack-chunk-recovery/README.md) | Historical pinned-version [issue #7633](https://github.com/TanStack/router/issues/7633): actual `ChunkLoadError` after the switch; recovery and retention controls work. Also reproduced with Router 1.172.1/core 1.173.1, retaining Rspack 1.7.3. |
-| [Vite / unsaved draft](https://github.com/barkong20/releasegap/blob/v0.1.0-alpha.0/examples/cases/overlay-recovery/README.md) | Fictional reproduction inspired by [Rakazo #1532](https://github.com/elie222/rakazo/issues/1532): a missing chunk causes reload and lost draft; local one-shot recovery and retention preserve it. |
+| [Vite / unsaved draft](https://github.com/barkong20/releasegap/blob/main/examples/cases/overlay-recovery/README.md) | Fictional reproduction inspired by [Rakazo #1532](https://github.com/elie222/rakazo/issues/1532): a missing chunk causes reload and lost draft; local one-shot recovery and retention preserve it. Maintained fixture uses patched Vite 7.3.8; all four controls reverified. |
 
-[Actual browser proof](https://github.com/barkong20/releasegap/blob/v0.1.0-alpha.0/docs/assets/browser-proof.png) · [API reference](docs/api.md) · [Reproduce the cases](https://github.com/barkong20/releasegap/blob/v0.1.0-alpha.0/examples/cases/README.md)
+[Actual browser proof](https://github.com/barkong20/releasegap/blob/v0.1.0-alpha.0/docs/assets/browser-proof.png) · [API reference](docs/api.md) · [Reproduce the cases](https://github.com/barkong20/releasegap/blob/main/examples/cases/README.md)
 
 These cases do not establish production/CDN correctness, current upstream bug status, external adoption, or compatibility with every app. The Vite case reproduces the reported mechanism, not the upstream app.
 
